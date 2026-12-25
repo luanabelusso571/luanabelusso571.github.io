@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZapNick — Links Oficiais & Web App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b0f;
+      --bg-card: #111820;
+      --bg-card-hover: #17212c;
+      --bg-input: #0c1218;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(37, 211, 102, 0.35);
+      --primary: #25d366;
+      --primary-dark: #19a950;
+      --primary-glow: rgba(37, 211, 102, 0.22);
+      --text: #f3f7fa;
+      --text-muted: #94a3b8;
+      --danger: #ef4444;
+      --gold: #f59e0b;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(37, 211, 102, 0.16), transparent 45%),
+        radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding: 20px 14px 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Top Navigation Switcher */
+    .main-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(17, 24, 32, 0.85);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .main-nav button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .main-nav button.active {
+      background: var(--primary);
+      color: #041309;
+      box-shadow: 0 4px 16px var(--primary-glow);
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Profile Header (Linktree) */
+    .profile {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .avatar-wrap {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, #25d366 0%, #0d9488 100%);
+      padding: 3px;
+      box-shadow: 0 12px 32px var(--primary-glow);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      background: #0a141c;
+      border-radius: 23px;
+      display: grid;
+      place-items: center;
+    }
+
+    .handle-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .verified-badge {
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .bio {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      max-width: 390px;
+      margin-inline: auto;
+    }
+
+    /* Linktree Buttons */
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: var(--radius);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-family: inherit;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+    }
+
+    .link-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .link-btn.featured {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.18), rgba(13, 148, 136, 0.12));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 28px rgba(37, 211, 102, 0.14);
+    }
+
+    .link-btn.featured:hover {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.25), rgba(13, 148, 136, 0.18));
+      border-color: var(--primary);
+    }
+
+    .link-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .link-btn.featured .link-icon {
+      background: var(--primary);
+      color: #041309;
+    }
+
+    .link-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .link-sub {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+
+    .pill-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--primary);
+      color: #041309;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .share-row {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Web App Sub-tabs */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sub-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 10px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+    }
+
+    .sub-tab.active {
+      background: rgba(37, 211, 102, 0.14);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .count-badge {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .sub-tab.active .count-badge {
+      background: var(--primary);
+      color: #041309;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    /* Cards & Inputs */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input, .textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.14);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #041309;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: #2ee070;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Quick Decorations */
+    .deco-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 12px;
+      scrollbar-width: none;
+    }
+
+    .deco-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .deco-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .deco-chip:hover, .deco-chip.active {
+      border-color: var(--primary);
+      background: rgba(37, 211, 102, 0.14);
+      color: var(--primary);
+    }
+
+    /* Nick Results List */
+    .nick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nick-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: var(--transition);
+    }
+
+    .nick-item:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+      background: var(--bg-card-hover);
+    }
+
+    .nick-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nick-style-name {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .nick-preview {
+      font-size: 1.05rem;
+      font-weight: 500;
+      word-break: break-word;
+      user-select: all;
+    }
+
+    .nick-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .icon-btn.fav-active {
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .icon-btn.wa-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .icon-btn.del-btn:hover {
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Zap Direto */
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .phone-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.14);
+    }
+
+    .ddi-prefix {
+      padding: 12px 12px 12px 14px;
+      font-weight: 700;
+      color: var(--primary);
+      border-right: 1px solid var(--border);
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .phone-wrap .input {
+      border: none;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .link-preview-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(37, 211, 102, 0.07);
+      border: 1px dashed rgba(37, 211, 102, 0.35);
+      font-size: 0.82rem;
+      color: #a7f3d0;
+      word-break: break-all;
+      display: none;
+    }
+
+    .zap-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--text-muted);
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-state .emoji {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-top: 28px;
+      opacity: 0.8;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #03150b;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navegação Principal -->
+    <nav class="main-nav" aria-label="Navegação principal">
+      <button id="nav-links" class="active" onclick="switchMainView('links')">
+        <span>🔗</span> Links
+      </button>
+      <button id="nav-app" onclick="switchMainView('app')">
+        <span>⚡</span> Web App
+      </button>
+    </nav>
+
+    <!-- ===================== ABA 1: LINKTREE ===================== -->
+    <section id="view-links" class="view active">
+      <header class="profile">
+        <div class="avatar-wrap">
+          <div class="avatar-inner">
+            <!-- Logo SVG ZapNick -->
+            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo ZapNick">
+              <path d="M24 4C12.95 4 4 12.5 4 23C4 26.85 5.2 30.43 7.28 33.42L5 43L14.95 40.78C17.71 42.19 20.77 43 24 43C35.05 43 44 34.5 44 24C44 13.5 35.05 4 24 4Z" fill="#25D366" fill-opacity="0.16" stroke="#25D366" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M16 17H31L17 31H32" stroke="#25D366" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="33" cy="14" r="3" fill="#A7F3D0"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="handle-row">
+          <span>@zapnick</span>
+          <svg class="verified-badge" viewBox="0 0 24 24" fill="currentColor" aria-label="Verificado">
+            <path d="M12 2L14.8 4.2L18.4 4.1L19.4 7.5L22.3 9.7L21.1 13.1L22.3 16.5L19.4 18.7L18.4 22.1L14.8 22L12 24.2L9.2 22L5.6 22.1L4.6 18.7L1.7 16.5L2.9 13.1L1.7 9.7L4.6 7.5L5.6 4.1L9.2 4.2L12 2ZM10.7 16.2L16.8 10.1L15.4 8.7L10.7 13.4L8.6 11.3L7.2 12.7L10.7 16.2Z"/>
+          </svg>
+        </div>
+
+        <p class="bio">
+          Nicks estilosos com fontes Unicode e Zap Direto sem salvar contato. Tudo em um só lugar.
+        </p>
+      </header>
+
+      <div class="links-stack">
+        <!-- Botão Destaque: Abre o Web App -->
+        <button class="link-btn featured" onclick="switchMainView('app')">
+          <div class="link-icon">⚡</div>
+          <div class="link-text">
+            <div class="link-title">
+              Abrir Web App ZapNick
+              <span class="pill-badge">Grátis</span>
+            </div>
+            <div class="link-sub">Gerador de nicks + Zap Direto sem instalar nada</div>
+          </div>
+          <span class="chevron">→</span>
+        </button>
+
+        <!-- Links editáveis (troque os href pelos seus links reais) -->
+        <a class="link-btn" href="https://play.google.com/store" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon">🤖</div>
+          <div class="link-text">
+            <div class="link-title">Baixar no Google Play</div>
+            <div class="link-sub">Versão oficial para Android</div>
+          </div>
+          <span class="chevron">↗</span>
+        </a>
+
+        <a class="link-btn" href="https://www.apple.com/br/app-store/" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon">🍎</div>
+          <div class="link-text">
+            <div class="link-title">Baixar na App Store</div>
+            <div class="link-sub">Versão oficial para iPhone (iOS)</div>
+          </div>
+          <span class="chevron">↗</span>
+        </a>
+
+        <a class="link-btn" href="https://whatsapp.com/channel/" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon">💬</div>
+          <div class="link-text">
+            <div class="link-title">Canal Oficial no WhatsApp</div>
+            <div class="link-sub">Novas fontes, símbolos raros e atualizações</div>
+          </div>
+          <span class="chevron">↗</span>
+        </a>
+
+        <a class="link-btn" href="https://instagram.com/zapnick" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon">📸</div>
+          <div class="link-text">
+            <div class="link-title">Instagram @zapnick</div>
+            <div class="link-sub">Dicas de perfil, bios e nicks criativos</div>
+          </div>
+          <span class="chevron">↗</span>
+        </a>
+
+        <a class="link-btn" href="https://tiktok.com/@zapnick" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon">🎵</div>
+          <div class="link-text">
+            <div class="link-title">TikTok @zapnick</div>
+            <div class="link-sub">Tutoriais rápidos e truques para WhatsApp</div>
+          </div>
+          <span class="chevron">↗</span>
+        </a>
+
+        <a class="link-btn" href="mailto:suporte@zapnick.app" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon">🛠️</div>
+          <div class="link-text">
+            <div class="link-title">Suporte & Parcerias</div>
+            <div class="link-sub">Fale com a equipe do ZapNick</div>
+          </div>
+          <span class="chevron">↗</span>
+        </a>
+      </div>
+
+      <div class="share-row">
+        <button class="btn-ghost" onclick="sharePage()">
+          <span>📤</span> Compartilhar página
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== ABA 2: WEB APP ZAPNICK ===================== -->
+    <section id="view-app" class="view">
+      <div class="sub-tabs">
+        <button class="sub-tab active" id="tab-nicks" onclick="switchAppTab('nicks')">
+          ✨ Nicks
+        </button>
+        <button class="sub-tab" id="tab-zap" onclick="switchAppTab('zap')">
+          📲 Zap Direto
+        </button>
+        <button class="sub-tab" id="tab-favs" onclick="switchAppTab('favs')">
+          ⭐ Salvos <span class="count-badge" id="fav-count">0</span>
+        </button>
+      </div>
+
+      <!-- SUB-ABA: GERADOR DE NICKS -->
+      <div id="panel-nicks" class="panel active">
+        <div class="card">
+          <label class="label" for="nick-input">Digite seu nome ou nick</label>
+          <div class="input-row">
+            <input
+              id="nick-input"
+              class="input"
+              type="text"
+              maxlength="40"
+              placeholder="Ex: ZapNick"
+              value="ZapNick"
+              oninput="renderNicks()"
+            />
+            <button class="btn-secondary" onclick="randomNick()" title="Gerar nome aleatório">
+              🎲 Aleatório
+            </button>
+          </div>
+
+          <div class="deco-bar" id="deco-bar" aria-label="Decorações rápidas"></div>
+        </div>
+
+        <div id="nick-list" class="nick-list"></div>
+      </div>
+
+      <!-- SUB-ABA: ZAP DIRETO -->
+      <div id="panel-zap" class="panel">
+        <div class="card">
+          <label class="label" for="zap-phone">Número do WhatsApp (Brasil)</label>
+          <div class="phone-wrap">
+            <span class="ddi-prefix">🇧🇷 +55</span>
+            <input
+              id="zap-phone"
+              class="input"
+              type="tel"
+              inputmode="numeric"
+              maxlength="15"
+              placeholder="(11) 99999-9999"
+              oninput="handlePhoneMask(this)"
+            />
+          </div>
+
+          <label class="label" for="zap-msg" style="margin-top: 14px;">Mensagem opcional</label>
+          <textarea
+            id="zap-msg"
+            class="textarea"
+            placeholder="Olá! Vim pelo ZapNick..."
+            oninput="updateZapPreview()"
+          ></textarea>
+
+          <div id="zap-preview" class="link-preview-box"></div>
+
+          <div class="zap-actions">
+            <button class="btn-primary" onclick="openZapDirect()">
+              💬 Abrir no WhatsApp
+            </button>
+            <button class="btn-secondary" onclick="copyZapLink()">
+              📋 Copiar Link
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-ABA: FAVORITOS -->
+      <div id="panel-favs" class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <span class="label" style="margin:0;">Seus nicks favoritos</span>
+          <button id="clear-favs-btn" class="btn-secondary" style="padding:7px 12px; font-size:0.78rem; display:none;" onclick="clearFavorites()">
+            🗑️ Limpar tudo
+          </button>
+        </div>
+        <div id="fav-list" class="nick-list"></div>
+      </div>
+    </section>
+
+    <footer>
+      ZapNick © <span id="year"></span> • Feito para WhatsApp, games e redes sociais
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ==================== ESTADO & STORAGE ====================
+    const STORAGE_KEY = 'zapnick_favorites_v1';
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let selectedDecoIndex = 0;
+
+    const DECORATIONS = [
+      { label: 'Sem moldura', prefix: '', suffix: '' },
+      { label: '⚡ Raio', prefix: '⚡ ', suffix: ' ⚡' },
+      { label: '★ Estrelas', prefix: '★彡 ', suffix: ' 彡★' },
+      { label: '꧁ Clássico ꧂', prefix: '꧁ ', suffix: ' ꧂' },
+      { label: '『 Box 』', prefix: '『', suffix: '』' },
+      { label: '×͜× Pro', prefix: '×͜× ', suffix: ' ×͜×' },
+      { label: 'ツ Smile', prefix: '', suffix: ' ツ' },
+      { label: '👑 Rei', prefix: '👑 ', suffix: ' 👑' },
+      { label: '🔥 Fogo', prefix: '🔥 ', suffix: ' 🔥' },
+      { label: '✿ Flor', prefix: '✿ ', suffix: ' ✿' }
+    ];
+
+    const RANDOM_NAMES = [
+      'ZapNick', 'LendaBR', 'ShadowX', 'Vortex', 'KiraPlay',
+      'FenixBR', 'MestreZap', 'NeonWolf', 'SkyWalker', 'LunaStar',
+      'CyberKing', 'Tornado', 'PixelPro', 'GhostBR'
+    ];
+
+    // ==================== MAPAS UNICODE (16 ESTILOS) ====================
+    const NORMAL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+
+    function mapText(text, targetChars) {
+      const targetArr = Array.from(targetChars);
+      return Array.from(text).map(ch => {
+        const idx = NORMAL.indexOf(ch);
+        return idx !== -1 && targetArr[idx] ? targetArr[idx] : ch;
+      }).join('');
+    }
+
+    const SMALL_CAPS_MAP = {
+      a:'ᴀ', b:'ʙ', c:'ᴄ', d:'ᴅ', e:'ᴇ', f:'ꜰ', g:'ɢ', h:'ʜ', i:'ɪ', j:'ᴊ',
+      k:'ᴋ', l:'ʟ', m:'ᴍ', n:'ɴ', o:'ᴏ', p:'ᴘ', q:'ǫ', r:'ʀ', s:'s', t:'ᴛ',
+      u:'ᴜ', v:'ᴠ', w:'ᴡ', x:'x', y:'ʏ', z:'ᴢ'
+    };
+
+    const UPSIDE_DOWN_MAP = {
+      a:'ɐ', b:'q', c:'ɔ', d:'p', e:'ǝ', f:'ɟ', g:'ƃ', h:'ɥ', i:'ᴉ', j:'ɾ',
+      k:'ʞ', l:'l', m:'ɯ', n:'u', o:'o', p:'d', q:'b', r:'ɹ', s:'s', t:'ʇ',
+      u:'n', v:'ʌ', w:'ʍ', x:'x', y:'ʎ', z:'z',
+      A:'∀', B:'q', C:'Ɔ', D:'p', E:'Ǝ', F:'Ⅎ', G:'פ', H:'H', I:'I', J:'ſ',
+      K:'ʞ', L:'˥', M:'W', N:'N', O:'O', P:'Ԁ', Q:'Q', R:'ɹ', S:'S', T:'┴',
+      U:'∩', V:'Λ', W:'M', X:'X', Y:'⅄', Z:'Z'
+    };
+
+    const STYLES = [
+      {
+        name: 'Negrito Serif',
+        fn: t => mapText(t, '𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗')
+      },
+      {
+        name: 'Negrito Sans',
+        fn: t => mapText(t, '𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵')
+      },
+      {
+        name: 'Itálico Negrito',
+        fn: t => mapText(t, '𝑨𝑩𝑪𝑫𝑬𝑭𝑮𝑯𝑰𝑱𝑲𝑳𝑴𝑵𝑶𝑷𝑸𝑹𝑺𝑻𝑼𝑽𝑾𝑿𝒀𝒁𝒂𝒃𝒄𝒅𝒆𝒇𝒈𝒉𝒊𝒋𝒌𝒍𝒎𝒏𝒐𝒑𝒒𝒓𝒔𝒕𝒖𝒗𝒘𝒙𝒚𝒛0123456789')
+      },
+      {
+        name: 'Cursiva Script',
+        fn: t => mapText(t, '𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃0123456789')
+      },
+      {
+        name: 'Gótico Fraktur',
+        fn: t => mapText(t, '𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟0123456789')
+      },
+      {
+        name: 'Contorno Duplo',
+        fn: t => mapText(t, '𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡')
+      },
+      {
+        name: 'Monospace',
+        fn: t => mapText(t, '𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿')
+      },
+      {
+        name: 'Small Caps',
+        fn: t => Array.from(t).map(c => SMALL_CAPS_MAP[c.toLowerCase()] || c).join('')
+      },
+      {
+        name: 'Circulado',
+        fn: t => mapText(t, 'ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ⓪①②③④⑤⑥⑦⑧⑨')
+      },
+      {
+        name: 'Circulado Escuro',
+        fn: t => mapText(t.toUpperCase(), '🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩⓿➊➋➌➍➎➏➐➑➒')
+      },
+      {
+        name: 'Quadrado',
+        fn: t => mapText(t.toUpperCase(), '🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉🄰🄱🄲🄳🄴🄵🄶🄷🄸🄹🄺🄻🄼🄽🄾🄿🅀🅁🅂🅃🅄🅅🅆🅇🅈🅉0123456789')
+      },
+      {
+        name: 'Vaporwave',
+        fn: t => mapText(t, 'ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９')
+      },
+      {
+        name: 'Espaçado Clean',
+        fn: t => Array.from(t).join(' ')
+      },
+      {
+        name: 'Sublinhado',
+        fn: t => Array.from(t).map(c => c === ' ' ? ' ' : c + '\u0332').join('')
+      },
+      {
+        name: 'Tachado',
+        fn: t => Array.from(t).map(c => c === ' ' ? ' ' : c + '\u0336').join('')
+      },
+      {
+        name: 'Invertido',
+        fn: t => Array.from(t).reverse().map(c => UPSIDE_DOWN_MAP[c] || c).join('')
+      }
+    ];
+
+    // ==================== NAVEGAÇÃO ====================
+    function switchMainView(view) {
+      document.getElementById('view-links').classList.toggle('active', view === 'links');
+      document.getElementById('view-app').classList.toggle('active', view === 'app');
+      document.getElementById('nav-links').classList.toggle('active', view === 'links');
+      document.getElementById('nav-app').classList.toggle('active', view === 'app');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchAppTab(tab) {
+      ['nicks', 'zap', 'favs'].forEach(id => {
+        document.getElementById('tab-' + id).classList.toggle('active', id === tab);
+        document.getElementById('panel-' + id).classList.toggle('active', id === tab);
+      });
+      if (tab === 'favs') renderFavorites();
+    }
+
+    // ==================== GERADOR DE NICKS ====================
+    function renderDecoBar() {
+      const bar = document.getElementById('deco-bar');
+      bar.innerHTML = DECORATIONS.map((d, i) => `
+        <button class="deco-chip ${i === selectedDecoIndex ? 'active' : ''}" onclick="selectDeco(${i})">
+          ${d.label}
+        </button>
+      `).join('');
+    }
+
+    function selectDeco(index) {
+      selectedDecoIndex = index;
+      renderDecoBar();
+      renderNicks();
+    }
+
+    function randomNick() {
+      const input = document.getElementById('nick-input');
+      const current = input.value.trim();
+      const pool = RANDOM_NAMES.filter(n => n !== current);
+      input.value = pool[Math.floor(Math.random() * pool.length)];
+      selectedDecoIndex = Math.floor(Math.random() * DECORATIONS.length);
+      renderDecoBar();
+      renderNicks();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderNicks() {
+      const raw = document.getElementById('nick-input').value.trim() || 'ZapNick';
+      const deco = DECORATIONS[selectedDecoIndex];
+      const list = document.getElementById('nick-list');
+
+      list.innerHTML = STYLES.map((style, idx) => {
+        const result = `${deco.prefix}${style.fn(raw)}${deco.suffix}`;
+        const isFav = favorites.includes(result);
+        const encoded = encodeURIComponent(result);
+
+        return `
+          <div class="nick-item">
+            <div class="nick-info">
+              <div class="nick-style-name">${style.name}</div>
+              <div class="nick-preview">${escapeHtml(result)}</div>
+            </div>
+            <div class="nick-actions">
+              <button class="icon-btn" title="Copiar nick" onclick="copyText(decodeURIComponent('${encoded}'))">📋</button>
+              <button class="icon-btn wa-btn" title="Enviar no WhatsApp" onclick="sendNickWhatsApp(decodeURIComponent('${encoded}'))">💬</button>
+              <button class="icon-btn ${isFav ? 'fav-active' : ''}" title="${isFav ? 'Remover dos favoritos' : 'Salvar nos favoritos'}" onclick="toggleFavorite(decodeURIComponent('${encoded}'))">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== FAVORITOS ====================
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+      document.getElementById('fav-count').textContent = favorites.length;
+    }
+
+    function toggleFavorite(nick) {
+      const idx = favorites.indexOf(nick);
+      if (idx > -1) {
+        favorites.splice(idx, 1);
+        showToast('Removido dos favoritos');
+      } else {
+        favorites.unshift(nick);
+        showToast('Salvo nos favoritos ⭐');
+      }
+      saveFavorites();
+      renderNicks();
+      renderFavorites();
+    }
+
+    function clearFavorites() {
+      if (!favorites.length) return;
+      favorites = [];
+      saveFavorites();
+      renderNicks();
+      renderFavorites();
+      showToast('Favoritos limpos');
+    }
+
+    function renderFavorites() {
+      const list = document.getElementById('fav-list');
+      const clearBtn = document.getElementById('clear-favs-btn');
+      clearBtn.style.display = favorites.length ? 'inline-flex' : 'none';
+
+      if (!favorites.length) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="emoji">⭐</div>
+            <div><strong>Nenhum nick salvo ainda</strong></div>
+            <p style="font-size:0.86rem; margin-top:4px;">Toque na estrela em qualquer estilo para guardar aqui.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = favorites.map(nick => {
+        const encoded = encodeURIComponent(nick);
+        return `
+          <div class="nick-item">
+            <div class="nick-info">
+              <div class="nick-preview">${escapeHtml(nick)}</div>
+            </div>
+            <div class="nick-actions">
+              <button class="icon-btn" title="Copiar nick" onclick="copyText(decodeURIComponent('${encoded}'))">📋</button>
+              <button class="icon-btn wa-btn" title="Enviar no WhatsApp" onclick="sendNickWhatsApp(decodeURIComponent('${encoded}'))">💬</button>
+              <button class="icon-btn del-btn" title="Remover" onclick="toggleFavorite(decodeURIComponent('${encoded}'))">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== ZAP DIRETO ====================
+    function handlePhoneMask(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 11);
+      if (digits.length > 10) {
+        digits = digits.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+      } else if (digits.length > 6) {
+        digits = digits.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+      } else if (digits.length > 2) {
+        digits = digits.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+      } else if (digits.length > 0) {
+        digits = digits.replace(/^(\d*)/, '($1');
+      }
+      input.value = digits;
+      updateZapPreview();
+    }
+
+    function buildZapUrl() {
+      const digits = document.getElementById('zap-phone').value.replace(/\D/g, '');
+      if (digits.length < 10) return null;
+      const msg = document.getElementById('zap-msg').value.trim();
+      const base = `https://wa.me/55${digits}`;
+      return msg ? `${base}?text=${encodeURIComponent(msg)}` : base;
+    }
+
+    function updateZapPreview() {
+      const box = document.getElementById('zap-preview');
+      const url = buildZapUrl();
+      if (url) {
+        box.textContent = url;
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    function openZapDirect() {
+      const url = buildZapUrl();
+      if (!url) {
+        showToast('Digite um número válido com DDD');
+        document.getElementById('zap-phone').focus();
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyZapLink() {
+      const url = buildZapUrl();
+      if (!url) {
+        showToast('Digite um número válido com DDD');
+        document.getElementById('zap-phone').focus();
+        return;
+      }
+      copyText(url, 'Link do WhatsApp copiado!');
+    }
+
+    // ==================== UTILITÁRIOS ====================
+    function sendNickWhatsApp(text) {
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    async function copyText(text, customMsg = 'Copiado para a área de transferência!') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(customMsg);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(customMsg);
+      }
+    }
+
+    async function sharePage() {
+      const shareData = {
+        title: 'ZapNick — Links & Web App',
+        text: 'Gere nicks estilosos e abra conversas no WhatsApp sem salvar contato com o ZapNick!',
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch {}
+      }
+      copyText(window.location.href, 'Link da página copiado!');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // ==================== INICIALIZAÇÃO ====================
+    document.getElementById('year').textContent = new Date().getFullYear();
+    saveFavorites();
+    renderDecoBar();
+    renderNicks();
+  </script>
+</body>
+</html>
